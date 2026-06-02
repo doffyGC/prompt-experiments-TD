@@ -1,0 +1,9 @@
+# Núcleo da pipeline
+PyYAML>=6.0
+python-dotenv>=1.0.0
+
+# Adapter Gemini (Google AI Studio)
+google-generativeai>=0.8.0
+
+# Adapter Llama (Ollama local)
+ollama>=0.3.0

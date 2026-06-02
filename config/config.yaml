@@ -1,0 +1,56 @@
+# =============================================================================
+# Configuração central do quasi-experimento
+# "Efeito do prompt engineering na qualidade de cenários e casos de teste"
+# =============================================================================
+# Todos os parâmetros do desenho experimental (Seções 4 e 5 do artigo) ficam aqui.
+# Valores padrão refletem o desenho descrito: 6 prompts x 2 modelos x 3 execuções.
+
+experiment:
+  # Número de execuções por par (prompt, modelo). Necessário para avaliar D4 (estabilidade).
+  executions_per_pair: 3
+  # Intervalo mínimo entre execuções consecutivas (Seção 5.3, item 2).
+  # Reduz efeitos de cache/correlação entre respostas.
+  delay_between_executions_seconds: 30
+  # Cada prompt é submetido em sessão isolada, sem histórico de conversa anterior.
+  isolated_sessions: true
+  # Semente apenas para a anonimização (blinding); não afeta os modelos.
+  blinding_seed: 42
+
+# Material de entrada único (etapa de Preparação da Figura 1).
+input:
+  api_specification: data/system_under_test/api_specification.md
+
+# Conjunto de prompts controlados (variável independente).
+prompts:
+  manifest: data/prompts/prompts.yaml
+
+# LLMs selecionados (Tabela 1). Variável de controle: versões fixas.
+# Temperatura NÃO é definida aqui de propósito: o artigo usa a configuração
+# padrão de cada modelo (sem ajuste). Ver Tabela 7 (variáveis de controle).
+models:
+  - id: gemini
+    display_name: "Gemini 2.0 Flash"
+    adapter: gemini
+    model_name: "gemini-2.0-flash"
+    provider: "Google AI Studio"
+    category: "Proprietário em nuvem"
+  - id: llama
+    display_name: "Llama 3.1 8B"
+    adapter: ollama
+    model_name: "llama3.1:8b"
+    provider: "Meta (via Ollama)"
+    category: "Open-source local"
+
+# Avaliação automática opcional por LLM-as-judge (complementar ao avaliador humano).
+llm_judge:
+  enabled: false
+  adapter: gemini
+  model_name: "gemini-2.0-flash"
+
+# Estrutura de diretórios de saída.
+paths:
+  raw_outputs: results/raw_outputs        # 36 arquivos [modelo]_[prompt]_[execução].txt
+  blind: results/blind                    # cópias anonimizadas + mapeamento (oculto)
+  evaluations: results/evaluations        # templates e planilhas de scores
+  reports: results/reports                # consolidação e análise final
+  run_state: results/run_state.json       # estado da pipeline (retomada)

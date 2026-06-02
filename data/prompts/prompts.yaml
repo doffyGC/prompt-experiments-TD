@@ -1,0 +1,30 @@
+# Conjunto de prompts controlados (variável independente do quasi-experimento).
+# Seis níveis (P1 a P6), variando progressivamente em estruturação e especificidade.
+# Os textos completos ficam nos arquivos PX.txt deste diretório.
+# Referência: Tabela 2 do artigo.
+
+prompts:
+  - id: P1
+    file: P1.txt
+    style: "Livre (baseline)"
+    main_characteristic: "Sem estrutura, linguagem natural mínima"
+  - id: P2
+    file: P2.txt
+    style: "Com contexto do sistema"
+    main_characteristic: "Descreve os endpoints antes da instrução"
+  - id: P3
+    file: P3.txt
+    style: "Role prompting"
+    main_characteristic: "Atribui papel de engenheiro de testes sênior"
+  - id: P4
+    file: P4.txt
+    style: "Estruturado com formato"
+    main_characteristic: "Define os campos esperados na saída"
+  - id: P5
+    file: P5.txt
+    style: "Few-shot"
+    main_characteristic: "Fornece um exemplo completo antes da solicitação"
+  - id: P6
+    file: P6.txt
+    style: "Estruturado completo"
+    main_characteristic: "Combina papel, contexto, formato e thresholds"

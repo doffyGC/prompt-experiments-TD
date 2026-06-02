@@ -1,0 +1,20 @@
+# Segredos
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Artefatos do experimento (gerados pela pipeline)
+results/raw_outputs/
+results/blind/
+results/run_state.json
+
+# Mantém os diretórios versionados, mas ignora conteúdo gerado
+!results/.gitkeep
+
+# Auxiliares
+_pdf_dump.txt

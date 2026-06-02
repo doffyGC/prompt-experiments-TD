@@ -1,0 +1,1 @@
+You are a senior performance testing engineer. Generate performance test scenarios and test cases for a school scavenger hunt management REST API that supports challenge management, team management, participant registration, and real-time ranking updates.

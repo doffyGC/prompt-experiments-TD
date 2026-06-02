@@ -1,0 +1,1 @@
+Generate performance test scenarios and test cases for a school scavenger hunt management REST API.
